@@ -49,8 +49,8 @@ Built with Flask, Scikit-Learn, and Python.
 2. Connect your GitHub repository containing this project.
 3. Configure the service:
    - **Runtime**: Python 3
-   - **Build Command**: `pip install -r requirements.txt && python -m jupyter nbconvert --to python --execute model/model_building.ipynb`
-     _(Note: We convert and execute the notebook to train the model during build)_
+   - **Build Command**: `pip install -r requirements.txt`
+     _(Note: Ensure `model/house_price_model.pkl` is uploaded with your code)_
    - **Start Command**: `gunicorn app:app`
 4. Click **Deploy Web Service**.
 
