@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamHome Predictor | AI-Powered Valuation</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="background-animation"></div>
+
+    <main class="container">
+      <div class="glass-card">
+        <header>
+          <div class="logo">
+            <i class="fa-solid fa-house-signal"></i>
+            <span>DreamHome</span>
+          </div>
+          <h1>House Price Predictor</h1>
+          <p>Advanced AI Valuation System</p>
+        </header>
+
+        <form action="/" method="POST" class="prediction-form">
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="OverallQual"
+                ><i class="fa-solid fa-star"></i> Overall Quality (1-10)</label
+              >
+              <input
+                type="number"
+                id="OverallQual"
+                name="OverallQual"
+                min="1"
+                max="10"
+                required
+                placeholder="e.g., 7"
+              />
+              <span class="tooltip"
+                >Rate the overall material and finish of the house.</span
+              >
+            </div>
+
+            <div class="input-group">
+              <label for="GrLivArea"
+                ><i class="fa-solid fa-ruler-combined"></i> Living Area (sq
+                ft)</label
+              >
+              <input
+                type="number"
+                id="GrLivArea"
+                name="GrLivArea"
+                min="100"
+                required
+                placeholder="e.g., 2000"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="TotalBsmtSF"
+                ><i class="fa-solid fa-dungeon"></i> Basement Area (sq
+                ft)</label
+              >
+              <input
+                type="number"
+                id="TotalBsmtSF"
+                name="TotalBsmtSF"
+                min="0"
+                required
+                placeholder="e.g., 1000"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="GarageCars"
+                ><i class="fa-solid fa-car"></i> Garage Capacity (Cars)</label
+              >
+              <input
+                type="number"
+                id="GarageCars"
+                name="GarageCars"
+                min="0"
+                max="5"
+                required
+                placeholder="e.g., 2"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="FullBath"
+                ><i class="fa-solid fa-bath"></i> Full Bathrooms</label
+              >
+              <input
+                type="number"
+                id="FullBath"
+                name="FullBath"
+                min="0"
+                max="5"
+                required
+                placeholder="e.g., 2"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="YearBuilt"
+                ><i class="fa-solid fa-calendar-days"></i> Year Built</label
+              >
+              <input
+                type="number"
+                id="YearBuilt"
+                name="YearBuilt"
+                min="1800"
+                max="2025"
+                required
+                placeholder="e.g., 2005"
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">
+              <span>Predict Price</span>
+              <div class="liquid"></div>
+            </button>
+          </div>
+        </form>
+
+        {% if prediction %}
+        <div class="result-card fade-in">
+          <h2>Estimated Value</h2>
+          <div class="price-tag">{{ prediction }}</div>
+          <p class="disclaimer">
+            Based on current market trends and provided features.
+          </p>
+        </div>
+        {% endif %} {% if error %}
+        <div class="error-card fade-in">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>{{ error }}</span>
+        </div>
+        {% endif %}
+      </div>
+    </main>
+
+    <footer>
+      <p>Built with Flask & Scikit-Learn | Project by Oluwadare Oluwafemi</p>
+    </footer>
+  </body>
+</html>
